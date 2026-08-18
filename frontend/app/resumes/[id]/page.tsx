@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import Sidebar from "../../components/Sidebar";
 import { authFetch } from "../../lib/authFetch";
 import { useAuthGuard } from "../../lib/useAuthGuard";
+import { API_URL } from "../../lib/config";
 
 function TrashIcon({ className }: { className?: string }) {
   return (
@@ -47,7 +48,7 @@ export default function ResumeReviewPage() {
   useEffect(() => {
     if (checking) return;
 
-    authFetch(`http://localhost:8000/resumes/${resumeId}`)
+    authFetch(`${API_URL}/resumes/${resumeId}`)
       .then((res) => {
         if (res.status === 401) {
           router.push("/login");
@@ -61,7 +62,7 @@ export default function ResumeReviewPage() {
       })
       .catch(() => setError("Could not reach the server. Is the backend running?"));
 
-    authFetch(`http://localhost:8000/resumes/${resumeId}/apply-link`)
+    authFetch(`${API_URL}/resumes/${resumeId}/apply-link`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data) setApplyInfo(data);
@@ -72,7 +73,7 @@ export default function ResumeReviewPage() {
 
     // resume ke "content" mein naam nahi hota (wo profile ke contact_info mein hai) —
     // isliye full name dikhane ke liye profile ko alag se fetch karna padta hai
-    authFetch("http://localhost:8000/profile")
+    authFetch(`${API_URL}/profile`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data) setContactInfo(data.contact_info || {});
@@ -83,7 +84,7 @@ export default function ResumeReviewPage() {
   }, [resumeId, router, checking]);
 
   function handleDownload(format: "pdf" | "docx") {
-    window.open(`http://localhost:8000/resumes/${resumeId}/download/${format}`, "_blank");
+    window.open(`${API_URL}/resumes/${resumeId}/download/${format}`, "_blank");
   }
 
   function handleApply() {
@@ -124,7 +125,7 @@ export default function ResumeReviewPage() {
     setSaving(true);
     setSaveError("");
     try {
-      const res = await authFetch(`http://localhost:8000/resumes/${resumeId}`, {
+      const res = await authFetch(`${API_URL}/resumes/${resumeId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ content: editContent }),

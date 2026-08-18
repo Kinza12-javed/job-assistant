@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authFetch } from "./authFetch";
+import { API_URL } from "./config";
 
 // Har protected page (jobs, profile, resumes/[id], history) ye hook call karti hai.
 // Ye page ka koi bhi content dikhne, ya koi bhi data fetch hone se PEHLE /auth/me
@@ -32,7 +33,7 @@ export function useAuthGuard() {
   useEffect(() => {
     let cancelled = false;
 
-    authFetch("http://localhost:8000/auth/me")
+    authFetch(`${API_URL}/auth/me`)
       .then((res) => {
         if (cancelled) return;
         if (!res.ok) {

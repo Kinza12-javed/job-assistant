@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { API_URL } from "../lib/config";
 
 function SearchIcon({ className }: { className?: string }) {
   return (
@@ -50,7 +51,7 @@ export default function Sidebar() {
   const router = useRouter();
 
   async function handleLogout() {
-    await fetch("http://localhost:8000/auth/logout", {
+    await fetch(`${API_URL}/auth/logout`, {
       method: "POST",
       credentials: "include",
     });

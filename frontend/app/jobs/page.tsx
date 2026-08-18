@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Sidebar from "../components/Sidebar";
 import { authFetch } from "../lib/authFetch";
 import { useAuthGuard } from "../lib/useAuthGuard";
+import { API_URL } from "../lib/config";
 
 export default function JobsPage() {
   const router = useRouter();
@@ -22,7 +23,7 @@ export default function JobsPage() {
   async function runSearch(kw: string, loc: string, ctry: string) {
     setLoading(true);
     const params = new URLSearchParams({ keyword: kw, location: loc, country: ctry });
-    const res = await fetch(`http://localhost:8000/jobs?${params}`, {
+    const res = await fetch(`${API_URL}/jobs?${params}`, {
       credentials: "include",
     });
     const data = await res.json();
@@ -34,7 +35,7 @@ export default function JobsPage() {
   // API call nahi, isliye instant) — sirf tab jab auth check confirm ho chuka ho
   async function loadRecent() {
     setLoading(true);
-    const res = await fetch(`http://localhost:8000/jobs/recent`, {
+    const res = await fetch(`${API_URL}/jobs/recent`, {
       credentials: "include",
     });
     const data = await res.json();
@@ -59,7 +60,7 @@ export default function JobsPage() {
 
     try {
       const res = await authFetch(
-        `http://localhost:8000/resumes/generate?job_id=${jobId}`,
+        `${API_URL}/resumes/generate?job_id=${jobId}`,
         { method: "POST" }
       );
       const data = await res.json();

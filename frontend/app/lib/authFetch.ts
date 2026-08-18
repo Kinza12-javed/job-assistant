@@ -2,6 +2,8 @@
 // (401 milta hai), to pehle /auth/refresh call kar ke naya token le leta hai, phir wahi
 // original request EK dafa dobara try karta hai. Refresh fail ho to original 401 wapas de deta hai.
 
+import { API_URL } from "./config";
+
 
 export async function authFetch(input: string, init:
   
@@ -12,7 +14,7 @@ export async function authFetch(input: string, init:
   let res = await fetch(input, options);
 
   if (res.status === 401) {
-    const refreshRes = await fetch("http://localhost:8000/auth/refresh", {
+    const refreshRes = await fetch(`${API_URL}/auth/refresh`, {
 
       // POST = "kuch kaam karo / naya kuch banao" (jaise login, signup, refresh)
       method: "POST",

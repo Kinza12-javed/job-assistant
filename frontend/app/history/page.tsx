@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Sidebar from "../components/Sidebar";
 import { authFetch } from "../lib/authFetch";
 import { useAuthGuard } from "../lib/useAuthGuard";
+import { API_URL } from "../lib/config";
 
 export default function HistoryPage() {
   const checking = useAuthGuard();
@@ -10,7 +11,7 @@ export default function HistoryPage() {
 
   useEffect(() => {
     if (checking) return;
-    authFetch("http://localhost:8000/history")
+    authFetch(`${API_URL}/history`)
       .then((res) => res.json())
       .then((data) => setHistory(Array.isArray(data) ? data : []));
   }, [checking]);

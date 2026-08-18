@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Sidebar from "../components/Sidebar";
 import { authFetch } from "../lib/authFetch";
 import { useAuthGuard } from "../lib/useAuthGuard";
+import { API_URL } from "../lib/config";
 
 function TrashIcon({ className }: { className?: string }) {
   return (
@@ -37,7 +38,7 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (checking) return;
-    authFetch("http://localhost:8000/profile")
+    authFetch(`${API_URL}/profile`)
       .then((res) => res.json())
       .then((data) =>
         setProfile({
@@ -74,7 +75,7 @@ export default function ProfilePage() {
     }
 
     try {
-      const res = await authFetch("http://localhost:8000/profile", {
+      const res = await authFetch(`${API_URL}/profile`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(profile),
